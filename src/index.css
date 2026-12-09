@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- NutriQuest design tokens ---------- */
+:root {
+  --mint: #82eda6;
+  --green: #03594d;
+  --pink: #f6bbfd;
+  --yellow: #fdc068;
+  --coral: #ff9124;
+  --cream: #f9f8f4;
+  --blue: #aefbff;
+  --ease-bounce: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: "Nunito", system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--green);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--yellow);
+    color: var(--green);
+  }
+  h1, h2, h3, .font-display {
+    font-family: "Fredoka", "Nunito", sans-serif;
+  }
+  .font-script {
+    font-family: "Caveat", cursive;
+  }
+  :focus-visible {
+    outline: 3px solid var(--coral);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* ---------- Sticker components ---------- */
+.sticker {
+  border: 3px solid var(--green);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 6px 6px 0 var(--green);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 0.85rem 1.9rem;
+  border-radius: 999px;
+  border: 3px solid var(--green);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-bounce), box-shadow 0.25s var(--ease-bounce);
+  box-shadow: 4px 4px 0 var(--green);
+  text-decoration: none;
+}
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--green);
+}
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--green);
+}
+.btn .btn-arrow {
+  transition: transform 0.25s var(--ease-bounce), opacity 0.25s;
+  opacity: 0;
+  transform: translateX(-6px);
+  width: 0;
+  overflow: hidden;
+}
+.btn:hover .btn-arrow {
+  opacity: 1;
+  transform: translateX(0);
+  width: 1.2em;
+}
+.btn-primary { background: var(--yellow); color: var(--green); }
+.btn-secondary { background: #fff; color: var(--green); }
+.btn-pink { background: var(--pink); color: var(--green); }
+
+/* ---------- Motion ---------- */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+  50% { transform: translateY(-14px) rotate(var(--rot, 0deg)); }
+}
+.floaty {
+  animation: floaty 4s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+.wiggle-hover:hover { animation: wiggle 0.5s ease-in-out; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 22s linear infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.96);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s var(--ease-bounce), transform 0.6s var(--ease-bounce);
+}
+
+/* Footer letter bounce */
+.bounce-letter {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-bounce);
+  cursor: default;
+}
+.bounce-letter:hover {
+  transform: translateY(-14px) rotate(-6deg);
+  color: var(--yellow);
+}
+
+/* Chat typing dots */
+@keyframes blinkdot {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+.typing-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: blinkdot 1.1s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.18s; }
+.typing-dot:nth-child(3) { animation-delay: 0.36s; }
+
+.chat-msg {
+  animation: chat-in 0.5s var(--ease-bounce) both;
+}
+@keyframes chat-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Nav shrink */
+.nav-shell {
+  transition: transform 0.3s var(--ease-bounce), padding 0.3s var(--ease-bounce);
+}
+.nav-shell.shrink {
+  transform: scale(0.95);
+}
+
+/* Tilt helpers */
+.tilt-l { transform: rotate(-2deg); }
+.tilt-r { transform: rotate(1.8deg); }
+.tilt-card {
+  transition: transform 0.35s var(--ease-bounce), box-shadow 0.35s var(--ease-bounce);
+}
+.tilt-card:hover {
+  transform: rotate(0deg) translateY(-6px);
+  box-shadow: 8px 10px 0 var(--green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .floaty, .marquee-track, .typing-dot, .chat-msg { animation: none; }
+  .reveal { opacity: 1; transform: none; }
+  .reveal.in { transition: none; }
+  * { transition-duration: 0.01ms !important; }
+}
